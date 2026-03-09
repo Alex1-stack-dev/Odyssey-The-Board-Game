@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odyssey Board Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .upload-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .upload-button:hover {
+            background-color: #0056b3;
+        }
+        .uploaded-img {
+            margin-top: 20px;
+            max-width: 100%;
+            height: auto;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Odyssey The Board Game</h1>
+    <div class="upload-container">
+        <input type="file" id="imageInput" accept="image/*" />
+        <button class="upload-button" onclick="uploadImage()">Upload Image</button>
+        <img id="uploadedImage" class="uploaded-img" />
+    </div>
+    <script>
+        function uploadImage() {
+            const input = document.getElementById('imageInput');
+            const img = document.getElementById('uploadedImage');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    localStorage.setItem('uploadedImage', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        window.onload = function() {
+            const imgData = localStorage.getItem('uploadedImage');
+            if (imgData) {
+                const img = document.getElementById('uploadedImage');
+                img.src = imgData;
+                img.style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>
